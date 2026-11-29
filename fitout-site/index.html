@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Demo website for a fictional fit-out company: projects, quote request and dashboard.">
+<meta name="theme-color" content="#a05a2c">
+<title>Demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%2230%22 y=%2230%22 width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%23a05a2c%22 transform=%22rotate(45 50 50)%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip"></a>
+<div class="demo-bar" data-i18n="demo"></div>
+<header class="top">
+  <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span><span data-i18n="brand"></span></a>
+  <nav aria-label="main">
+    <a href="#projects" data-i18n="navProjects"></a>
+    <a href="#process" data-i18n="processTitle"></a>
+    <a href="#quote" data-i18n="navQuote"></a>
+    <a href="dashboard.html" data-i18n="navDash"></a>
+    <button class="lang" id="lang" type="button"></button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+  <span class="float f1" aria-hidden="true"></span>
+  <span class="float f2" aria-hidden="true"></span>
+  <span class="float f3" aria-hidden="true"></span>
+  <div class="hero-in">
+    <p class="kicker" data-i18n="kicker"></p>
+    <h1 data-i18n="heroTitle"></h1>
+    <p class="lead" data-i18n="heroText"></p>
+    <div class="hero-cta">
+      <a class="btn" href="#quote" data-i18n="navQuote"></a>
+      <a class="btn ghost" href="#projects" data-i18n="navProjects"></a>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+  <section class="stats reveal" aria-label="stats">
+    <div class="stat"><b class="count" data-count="120">0</b><span data-i18n="statProjects"></span></div>
+    <div class="stat"><b class="count" data-count="18500">0</b><span data-i18n="statSqm"></span></div>
+    <div class="stat"><b class="count" data-count="9">0</b><span data-i18n="statYears"></span></div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2 data-i18n="projectsTitle"></h2>
+    <div class="filters" id="filters" role="group" aria-label="filter"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="process" class="reveal">
+    <h2 data-i18n="processTitle"></h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section id="quote" class="reveal">
+    <h2 data-i18n="quoteTitle"></h2>
+    <form id="quote-form">
+      <label><span data-i18n="fName"></span> <input name="name" autocomplete="name" required></label>
+      <label><span data-i18n="fType"></span>
+        <select name="type" id="type"></select>
+      </label>
+      <label><span data-i18n="fArea"></span> <input name="area" id="area" type="number" min="10" inputmode="numeric"></label>
+      <div class="estimate" id="estimate" hidden>
+        <span data-i18n="estLabel"></span>
+        <b id="est-value"></b>
+        <small data-i18n="estNote"></small>
+      </div>
+      <label><span data-i18n="fNotes"></span> <textarea name="notes" rows="3"></textarea></label>
+      <button class="btn" type="submit" data-i18n="send"></button>
+      <p id="msg" role="status" hidden data-i18n="sentMsg"></p>
+    </form>
+  </section>
+</main>
+<button id="to-top" type="button" hidden aria-label="top">↑</button>
+<footer data-i18n="footer"></footer>
+<script src="./js/data.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
